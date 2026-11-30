@@ -56,6 +56,8 @@ button { font: inherit; color: inherit; }
 .neon-gradient::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
 @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vw, 6vh) scale(1.12); } 100% { transform: translate(-6vw, -4vh) scale(0.95); } }
 @media (prefers-reduced-motion: reduce) { .neon-gradient i { animation: none; } }
+.neon-gradient.is-idle i, .neon-gradient.is-idle::after { display: none; } /* fuera de pantalla: sin capas (ver shell.js) */
+.screen2.is-far, .advantages.is-far, .about-brand.is-far { visibility: hidden; }
 
 /* ---------- cabecera en píldoras ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 30; pointer-events: none; }

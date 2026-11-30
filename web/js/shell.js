@@ -23,3 +23,22 @@ if (toggle && menu) {
   toggle.addEventListener("click", () => set(!menu.classList.contains("is-open")));
   addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 }
+
+// Halos de neón: cada uno son 5 capas animadas de 60vmax (más una trama con mix-blend-mode).
+// Con 6 secciones con halo, el iPhone acababa sin memoria gráfica al llegar al final y el
+// navegador cerraba la página («No se puede abrir esta página»). Solo existen los que están
+// cerca de la pantalla; se observa la sección que los contiene porque el halo apagado no mide nada.
+const halos = document.querySelectorAll(".neon-gradient");
+if (halos.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.__halo.classList.toggle("is-idle", !e.isIntersecting)), { rootMargin: "50% 0px" });
+  halos.forEach((h) => { const host = h.parentElement; host.__halo = h; h.classList.add("is-idle"); io.observe(host); });
+}
+
+// Lo mismo con las secciones de la portada que tienen muchas capas (el arco de 15 fotos, las
+// tarjetas apiladas): lejos de la pantalla se ocultan y el navegador libera su memoria gráfica.
+// El margen de una pantalla entera deja tiempo para volver a pintarlas antes de que se vean.
+const heavy = document.querySelectorAll(".screen2, .advantages, .about-brand");
+if (heavy.length && "IntersectionObserver" in window) {
+  const io2 = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-far", !e.isIntersecting)), { rootMargin: "100% 0px" });
+  heavy.forEach((s) => io2.observe(s));
+}
