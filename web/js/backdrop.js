@@ -62,6 +62,14 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
     for (const [dur, a] of BLINK) { if (d < dur) return a; d -= dur; }
     return 1;
   };
+  // cuánta luz da el rótulo ahora (0 apagado … 1 todo encendido), con los parpadeos
+  const wordLight = (t) => {
+    if (introT0 === null) return 0;
+    const s = t - introT0;
+    if (s >= IGN_END) return flicker;
+    let n = 0; for (let i = 0; i < IGN.length; i++) n += letterAlpha(i, s);
+    return n / IGN.length;
+  };
   const easeOutBack = (k) => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
 
   function wordmarkGlow() {
@@ -214,7 +222,10 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
     ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
     const vmax = Math.max(W, H);
     // 1 · degradado de neón del hero
-    const a = clamp01(1 - h2g * 1.4);
+    // Escritorio: la sala está casi a oscuras y es el rótulo el que la ilumina: los halos de color
+    // del fondo suben con la luz de las letras (y bajan con sus parpadeos).
+    const desk = innerWidth >= 960;
+    const a = clamp01(1 - h2g * 1.4) * (desk ? 0.12 + 0.43 * wordLight(t) : 1);
     if (a > 0) {
       const base = ctx.createRadialGradient(W / 2, H * 1.1, 0, W / 2, H * 1.1, Math.max(W * 1.2, H * 0.9) * 0.6);
       base.addColorStop(0, "#2a0b3d"); base.addColorStop(1, NIGHT);
