@@ -12,6 +12,15 @@
 @media (max-width: 899px) {
   .hero-nav-left .hero-pill:not(.is-home) { display: none; }
   .menu-toggle { display: inline-flex; }
+  /* móvil: sello + Inicio a la izquierda, Menú en el centro, Contacto a la derecha */
+  .hero-nav { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .hero-nav-right-group { display: contents; }
+  .hero-nav-right-group .menu-toggle { grid-column: 2; }
+  .hero-nav-right-group .hero-nav-right { grid-column: 3; justify-self: end; }
+}
+/* en el móvil no cabe centrado en la pantalla sin pegarse a Inicio: mismo hueco a cada lado */
+@media (max-width: 409px) {
+  .hero-nav { display: flex; justify-content: space-between; }
 }
 .menu-overlay { position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 90px 24px 40px; background: rgba(10, 6, 16, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
 .menu-overlay.is-open { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
@@ -269,7 +278,7 @@
 .page-h1 .neon-sign { display: block; }
 
 /* «Inicio» visible en móvil: en pantallas muy estrechas Contacto queda dentro del menú */
-@media (max-width: 369px) { .hero-nav-right-group .hero-nav-right { display: none; } }
+@media (max-width: 369px) { .hero-nav-right-group .hero-nav-right { display: none; } .hero-nav-right-group .menu-toggle { margin-inline: auto; } }
 
 /* reserva: casilla de privacidad y error */
 .form-check { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); cursor: pointer; }

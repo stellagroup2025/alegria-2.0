@@ -66,10 +66,11 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
 
   function wordmarkGlow() {
     const r = wordmark.getBoundingClientRect(), cs = getComputedStyle(wordmark);
-    const key = [r.width, r.height, r.left, r.top, cs.fontSize, W].join();
+    const desk = innerWidth >= 960; // la luz por letra solo en escritorio (en móvil, memoria)
+    const key = [r.width, r.height, r.left, r.top, cs.fontSize, W, desk].join();
     if (key === glowKey) return glowCache;
     glowKey = key;
-    const pad = 120 * scale, fs = parseFloat(cs.fontSize) * scale;
+    const fs = parseFloat(cs.fontSize) * scale, pad = desk ? Math.max(120 * scale, fs * 1.15) : 120 * scale; // el halo ancho necesita sitio
     const cw = Math.ceil(r.width * scale + pad * 2), ch = Math.ceil(r.height * scale + pad * 2);
     const main = wordmark.firstChild.textContent.trim(), w = fs * 0.03;
     const x0 = cw / 2 - (wordmark2 ? fs * 0.04 : 0), y0 = ch / 2 + fs * 0.04;
@@ -87,7 +88,7 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
       g.globalAlpha = 1; g.shadowBlur = fs * 0.02; g.shadowColor = "#fff"; g.strokeStyle = "#ffe6f6"; g.lineWidth = w * 0.38; g.strokeText(main, x0, y0);
     });
     // apagado: el tubo de vidrio sin gas, apenas visible
-    const off = layer((g) => { g.strokeStyle = "rgba(255, 190, 230, 0.18)"; g.lineWidth = w * 0.9; g.strokeText(main, x0, y0); });
+    let off = layer((g) => { g.strokeStyle = "rgba(255, 190, 230, 0.18)"; g.lineWidth = w * 0.9; g.strokeText(main, x0, y0); });
     // una columna inclinada por letra (la Shrikhand es cursiva) para encenderlas por separado
     const mg = lit.getContext("2d");
     let x = x0 - mg.measureText(main).width / 2;
@@ -95,6 +96,35 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
       const a = i ? x : -cw; x += mg.measureText(chr).width;
       return [a, i === chars.length - 1 ? cw * 2 : x];
     });
+    // Escritorio: cada letra lleva su propia luz, sin recortar. El tubo de cada letra se aísla con
+    // su columna, pero el halo se genera después, así que se derrama sobre las vecinas apagadas y
+    // sobre la pared. Los halos se suman (modo «lighter»): donde dos tubos quedan cerca, más luz.
+    // La caída va por capas, del núcleo a un baño muy ancho y tenue que tiñe el fondo.
+    let letters = null, litAll = null;
+    if (desk) {
+      // cada letra se dibuja suelta en su sitio (no se recorta por columnas: así ninguna se lleva
+      // trozos de la vecina) y lleva su propio halo
+      const starts = []; { let sx = x0 - mg.measureText(main).width / 2; chars.forEach((chr) => { starts.push(sx); sx += mg.measureText(chr).width; }); }
+      const glyph = (g, i) => { g.textAlign = "left"; g.strokeText(chars[i], starts[i], y0); };
+      off = layer((g) => { g.strokeStyle = "rgba(255, 190, 230, 0.18)"; g.lineWidth = w * 0.9; chars.forEach((_, i) => glyph(g, i)); });
+      const HALO = [[1.1, 0.34, 1], [0.45, 0.34, 1], [0.15, 0.45, 1], [0.05, 0.75, 1], [0.018, 0.9, 1]]; // (radio × fs, intensidad, pasadas)
+      const OFF = cw * 3;
+      letters = chars.map((chr, i) => {
+        const piece = layer((g) => {
+          g.strokeStyle = "#ff2fb3"; g.lineWidth = w; glyph(g, i);
+          g.shadowBlur = fs * 0.012; g.shadowColor = "#fff"; g.strokeStyle = "#ffe6f6"; g.lineWidth = w * 0.38; glyph(g, i);
+        });
+        const x1 = Math.max(0, Math.floor(starts[i] - fs * 0.3 - pad)), x2 = Math.min(cw, Math.ceil(starts[i] + mg.measureText(chr).width + fs * 0.3 + pad));
+        const c = document.createElement("canvas"); c.width = Math.max(1, x2 - x1); c.height = ch;
+        const g = c.getContext("2d"); g.globalCompositeOperation = "lighter"; g.shadowColor = "#ff2fb3"; g.shadowOffsetX = OFF;
+        HALO.forEach(([rad, al, n]) => { g.shadowBlur = fs * rad; g.globalAlpha = al; for (let k = 0; k < n; k++) g.drawImage(piece, -x1 - OFF, 0); });
+        g.shadowColor = "transparent"; g.shadowOffsetX = 0; g.globalAlpha = 1; g.drawImage(piece, -x1, 0);
+        return { c, x: x1 };
+      });
+      litAll = document.createElement("canvas"); litAll.width = cw; litAll.height = ch;
+      const la = litAll.getContext("2d"); la.globalCompositeOperation = "lighter";
+      letters.forEach((l) => la.drawImage(l.c, l.x, 0));
+    }
     const baseY = r.top * scale - pad + y0; // centro vertical de las letras en pantalla
     let two = null;
     if (wordmark2) {
@@ -110,7 +140,7 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
       two = { c, x: (r2.left + r2.width / 2) * scale, y: (r2.top + r2.height / 2) * scale - fs2 * 0.72, fs: fs2 }; // más arriba: que no pise la «a» ni la tilde
     }
     glowCache = {
-      lit, off, cols, y0, ch, two, x: r.left * scale - pad, y: r.top * scale - pad,
+      lit, off, cols, y0, ch, two, letters, litAll, x: r.left * scale - pad, y: r.top * scale - pad,
       pivot: [(r.left + r.width * 0.5) * scale, baseY + fs * 0.3], // en el centro: balancín (izquierda sube, derecha baja)
       hit: [(r.right - r.width * 0.09) * scale, baseY - fs * 0.26 - (two ? two.fs * 0.45 : 0)], // sobre la última «a»
     };
@@ -133,7 +163,12 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
     ctx.save();
     ctx.translate(px, py + bump); ctx.rotate(ang); ctx.translate(-px, -py);
     ctx.globalAlpha = wa; ctx.drawImage(m.off, m.x, m.y);
-    if (s >= IGN_END) { ctx.globalAlpha = wa * flicker; ctx.drawImage(m.lit, m.x, m.y); }
+    if (m.letters) {
+      ctx.globalCompositeOperation = "lighter";
+      if (s >= IGN_END) { ctx.globalAlpha = wa * flicker; ctx.drawImage(m.litAll, m.x, m.y); }
+      else m.letters.forEach((l, i) => { const la = letterAlpha(i, s); if (la) { ctx.globalAlpha = wa * la; ctx.drawImage(l.c, m.x + l.x, m.y); } });
+      ctx.globalCompositeOperation = "source-over";
+    } else if (s >= IGN_END) { ctx.globalAlpha = wa * flicker; ctx.drawImage(m.lit, m.x, m.y); }
     else m.cols.forEach(([a, b], i) => {
       const la = letterAlpha(i, s);
       if (!la) return;
@@ -142,7 +177,7 @@ export function createBackdrop(camera, { wordmark, wordmark2 }) {
       ctx.moveTo(m.x + a + top, m.y); ctx.lineTo(m.x + b + top, m.y); ctx.lineTo(m.x + b - bot, m.y + m.ch); ctx.lineTo(m.x + a - bot, m.y + m.ch);
       ctx.clip(); ctx.globalAlpha = wa * la; ctx.drawImage(m.lit, m.x, m.y); ctx.restore();
     });
-    if (flare > 0.01) { ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = wa * flare * 0.7; ctx.drawImage(m.lit, m.x, m.y); ctx.globalCompositeOperation = "source-over"; }
+    if (flare > 0.01) { ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = wa * flare * 0.7; ctx.drawImage(m.litAll || m.lit, m.x, m.y); ctx.globalCompositeOperation = "source-over"; }
     ctx.restore();
     // el 2.0: cae acelerando desde arriba a la derecha, rebota y se posa sobre la palabra ya ladeada
     if (m.two && s > LAUNCH) {
