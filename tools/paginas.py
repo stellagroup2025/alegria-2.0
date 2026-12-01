@@ -67,6 +67,7 @@ FOOTER = f'''  <footer class="site-footer">
       <a class="hero-pill" href="contacto">Contacto</a>
       <a class="hero-pill" data-href="canal" target="_blank" rel="noopener">Canal de WhatsApp</a>
       <a class="hero-pill" data-href="instagram" target="_blank" rel="noopener">Instagram</a>
+      <a class="hero-pill" data-href="tiktok" target="_blank" rel="noopener">TikTok</a>
     </nav>
     <div class="footer-legal">
       <p>Alegría 2.0 · C. del Puerto de Pajares, 3, Puente de Vallecas, 28053 Madrid · 625 92 44 29</p>
@@ -406,9 +407,10 @@ page("contacto", "Contacto · Horario y cómo llegar | Alegría 2.0",
           <a class="btn" data-href="maps" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">→</span></a>
         </div>
         <div class="card card-insta" style="--c:var(--violet)" data-reveal>
-          <h2>Instagram</h2>
-          <p>Fechas de Viejotecas, fiestas especiales y fotos de cada noche en @laalegria_2.0.</p>
+          <h2>Instagram y TikTok</h2>
+          <p>Fechas de Viejotecas, fiestas especiales y fotos y vídeos de cada noche en @laalegria_2.0 y @disco.pub.alegria.</p>
           <a class="btn" data-href="instagram" target="_blank" rel="noopener">Seguir en Instagram <span aria-hidden="true">→</span></a>
+          <a class="btn" data-href="tiktok" target="_blank" rel="noopener">Seguir en TikTok <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -460,7 +462,7 @@ legal("aviso-legal", "Aviso legal", "Aviso legal",
         <h2>4. Propiedad intelectual</h2>
         <p>Los textos, el diseño, el logotipo y el resto de contenidos de esta web pertenecen al titular o se usan con permiso. No se pueden copiar ni reutilizar con fines comerciales sin autorización.</p>
         <h2>5. Enlaces a otras webs</h2>
-        <p>Esta web enlaza con servicios de terceros (WhatsApp, Instagram y Google Maps). El titular no responde de sus contenidos ni de sus condiciones, que se rigen por sus propias políticas.</p>
+        <p>Esta web enlaza con servicios de terceros (WhatsApp, Instagram, TikTok y Google Maps). El titular no responde de sus contenidos ni de sus condiciones, que se rigen por sus propias políticas.</p>
         <h2>6. Responsabilidad</h2>
         <p>El titular procura que la web funcione correctamente y que su información sea exacta, pero no garantiza la ausencia de errores o interrupciones y no responde de los daños que pudieran derivarse de ellos.</p>
         <h2>7. Legislación aplicable</h2>
@@ -512,7 +514,7 @@ legal("privacidad", "Política de privacidad", "Privacidad",
         <h2>4. Servicios de terceros</h2>
         <ul>
           <li><b>Google Maps:</b> el mapa de la página de contacto solo se carga si pulsas «Ver el mapa aquí». A partir de ese momento Google recibe tu dirección IP y puede usar cookies, según su política de privacidad.</li>
-          <li><b>Enlaces a WhatsApp, Instagram y Google Maps:</b> al pulsarlos sales de esta web y se aplican las políticas de esos servicios.</li>
+          <li><b>Enlaces a WhatsApp, Instagram, TikTok y Google Maps:</b> al pulsarlos sales de esta web y se aplican las políticas de esos servicios.</li>
           <li><b>Tipografías:</b> se sirven desde esta misma web; tu navegador no se conecta a Google para cargarlas.</li>
         </ul>
         <h2>5. Tus derechos</h2>

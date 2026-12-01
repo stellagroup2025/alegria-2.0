@@ -1,7 +1,7 @@
 // Alegría 2.0 · coreografía de scroll portada de yaas-energy.com (HomePage.js).
 // Las constantes llevan el mismo valor que en el original; los comentarios citan su nombre.
 import { createGlassScene } from "./glasses.js";
-import { NOCHES, DEFAULT_INDEX, WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, FAQ, pic } from "./data.js";
+import { NOCHES, DEFAULT_INDEX, WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, TIKTOK, FAQ, pic } from "./data.js";
 import "./shell.js";
 
 const { gsap, ScrollTrigger } = window;
@@ -25,7 +25,7 @@ const isDesktop = () => window.matchMedia("(min-width: 960px)").matches;
 const SCRUB = true; // kE: YAAS usa 1 s de retraso en táctil; con el dedo se sentía como un reajuste al acabar cada sección
 
 // ---------- enlaces ----------
-const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM };
+const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM, tiktok: TIKTOK };
 $$("[data-href]").forEach((a) => (a.href = LINKS[a.dataset.href]));
 $(".detail-cta").href = WHATSAPP;
 $(".detail-cta").target = "_blank";

@@ -13,6 +13,8 @@ QR = WEB / "qr"
 NOMBRE = "Alegría 2.0"
 REVIEW = "https://search.google.com/local/writereview?placeid=ChIJl7Wl5womQg0R2IrWNvPQIvo"
 INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
+TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
+TT_USER = "@disco.pub.alegria"
 IG_USER = "@laalegria_2.0"
 # Programa de sellos de la demo (propuesto, no confirmado con el cliente)
 PROGRAMA = {"nombre": "Tarjeta Alegría", "descripcion": "Un sello por cada visita.", "objetivo": 8,
@@ -56,6 +58,7 @@ ICON = {
     "salir": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
     "usuarios": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "camara_ig": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+    "tiktok": '<path d="M15 3c.4 2.6 2 4.1 5 4.4v3.3c-1.8 0-3.5-.6-5-1.6v6.1A5.8 5.8 0 1 1 9.2 9.4v3.4a2.5 2.5 0 1 0 2.5 2.5V3z"/>',
     "descargar": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
 }
 def icon(name, cls="ico"):
@@ -300,8 +303,9 @@ page("unete", f"Únete · {NOMBRE}", f"Entra en el canal de WhatsApp de {NOMBRE}
         <a class="btn is-solid qr-wide-btn qr-canal-btn" href="{CANAL}" target="_blank" rel="noopener noreferrer">{icon("whatsapp")}Abrir el canal</a>
         <div class="qr-ig">
           <h2>Y esta noche, ¿quién sale en la foto?</h2>
-          <p>Sube tus fotos y vídeos del karaoke y etiquétanos en <b>{IG_USER}</b>. Nos encanta ver cómo lo vivís, y las mejores acaban en nuestras stories.</p>
+          <p>Sube tus fotos y vídeos del karaoke y etiquétanos en <b>{IG_USER}</b> o en TikTok, <b>{TT_USER}</b>. Nos encanta ver cómo lo vivís, y las mejores acaban en nuestras stories.</p>
           <a class="btn qr-wide-btn qr-ig-btn" href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">{icon("camara_ig")}Seguir en Instagram</a>
+          <a class="btn qr-wide-btn qr-ig-btn" href="{TIKTOK}" target="_blank" rel="noopener noreferrer">{icon("tiktok")}Seguir en TikTok</a>
         </div>
         <a class="qr-skip" href="./">Volver al inicio</a>
       </section>

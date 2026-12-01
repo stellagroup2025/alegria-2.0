@@ -32,6 +32,7 @@ OG_IMAGE = "assets/img/og-alegria.jpg"   # 1200×630
 TODAY = datetime.date.today().isoformat()
 
 INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
+TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
 MAPS = "https://www.google.com/maps?cid=18024198401705806552"  # ficha de Google del local
 PLACE_ID = "ChIJl7Wl5womQg0R2IrWNvPQIvo"
 REVIEW = f"https://search.google.com/local/writereview?placeid={PLACE_ID}"
@@ -112,7 +113,7 @@ BAR = {
         for name in ["Karaoke", "DJ", "Pista de baile", "Música latina", "Celebraciones de cumpleaños"]
     ],
     "keywords": "disco pub latino, karaoke, vallenato, cumbia, viejoteca, DJ, cumpleaños, Puente de Vallecas, Madrid",
-    "sameAs": [INSTAGRAM, MAPS],
+    "sameAs": [INSTAGRAM, TIKTOK, MAPS],
 }
 if CARTA_REAL:
     BAR["hasMenu"] = url("/carta")
@@ -239,6 +240,7 @@ def llms():
 - Edad mínima: 18 años
 - Reservas: por WhatsApp; para venir no hace falta reservar, para grupos y cumpleaños conviene avisar
 - Instagram: {INSTAGRAM} (@laalegria_2.0), donde anuncian Viejotecas y fiestas especiales
+- TikTok: {TIKTOK} (@disco.pub.alegria), vídeos de las noches
 - Google Maps: {MAPS}
 - Dejar una reseña en Google: {REVIEW}
 

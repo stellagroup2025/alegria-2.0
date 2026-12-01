@@ -1,7 +1,7 @@
 // Partes comunes a todas las páginas: enlaces de contacto, página activa en el menú y menú móvil.
-import { WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM } from "./data.js";
+import { WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, TIKTOK } from "./data.js";
 
-const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM };
+const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM, tiktok: TIKTOK };
 document.querySelectorAll("[data-href]").forEach((a) => { if (LINKS[a.dataset.href]) a.href = LINKS[a.dataset.href]; });
 
 const here = location.pathname.split("/").pop().replace(/^index\.html$/, "") || "./";

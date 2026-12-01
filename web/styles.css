@@ -378,7 +378,16 @@ button { font: inherit; color: inherit; }
 .canal-card.is-ig .canal-lead { margin: 10px 0 0; max-width: 520px; font-size: 15px; }
 .canal-card.is-ig .canal-btn { margin-top: 0; background: #fff; box-shadow: 0 0 26px rgba(255, 47, 179, 0.5); white-space: nowrap; }
 .canal-card.is-ig .canal-btn:hover { box-shadow: 0 0 40px rgba(255, 47, 179, 0.8); }
+.canal-icons { display: flex; flex-direction: column; gap: 10px; }
+.canal-card.is-ig .canal-icon.is-tt { background: #0a0610; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: -3px -2px 0 rgba(25, 230, 255, 0.85), 3px 2px 0 rgba(255, 47, 179, 0.85), 0 0 26px rgba(25, 230, 255, 0.35); }
+.canal-btns { display: flex; flex-direction: column; gap: 10px; }
+.canal-card.is-ig .canal-btn.is-tt { background: #0a0610; color: #fff; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 26px rgba(25, 230, 255, 0.4); }
+.canal-card.is-ig .canal-btn.is-tt:hover { box-shadow: 0 0 40px rgba(25, 230, 255, 0.7); }
 @media (max-width: 860px) {
   .canal-card.is-ig { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
   .canal-card.is-ig .canal-lead { margin-inline: auto; }
+  .canal-icons { flex-direction: row; }
+  .canal-btns { width: 100%; max-width: 320px; }
 }
+/* pie en móvil: TikTok sube a la fila de Contacto para que no quede sola al final */
+@media (max-width: 480px) { .footer-nav [data-href="tiktok"] { order: 1; } .footer-nav [data-href="canal"], .footer-nav [data-href="instagram"] { order: 2; } }

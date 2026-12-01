@@ -331,3 +331,4 @@
 .qr-ig-btn .ico, .qr-ig-line .ico { width: 18px; height: 18px; }
 .qr-ig-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; padding: 10px 14px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); text-decoration: none; text-align: center; }
 .qr-ig-line:hover span { text-decoration: underline; }
+.qr-ig .qr-ig-btn + .qr-ig-btn { margin-top: 10px; }

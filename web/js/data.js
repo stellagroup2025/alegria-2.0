@@ -50,6 +50,7 @@ export const CANAL = CANAL_URL || "https://wa.me/34625924429?text=" + encodeURIC
 export const TEL = "tel:+34625924429";
 export const MAPS = "https://www.google.com/maps/search/?api=1&query=Alegria+2.0+Calle+del+Puerto+de+Pajares+3+Madrid";
 export const INSTAGRAM = "https://www.instagram.com/laalegria_2.0/";
+export const TIKTOK = "https://www.tiktok.com/@disco.pub.alegria";
 
 // Horario por día (0 = domingo, como Date#getDay). null = cerrado.
 export const HOURS = [["Domingo", "20:00", "05:30"], ["Lunes", null], ["Martes", "20:00", "05:00"], ["Miércoles", "20:00", "05:00"], ["Jueves", "20:00", "05:00"], ["Viernes", "20:00", "05:30"], ["Sábado", "20:00", "05:30"]];
