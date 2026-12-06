@@ -391,3 +391,8 @@ button { font: inherit; color: inherit; }
 }
 /* pie en móvil: TikTok sube a la fila de Contacto para que no quede sola al final */
 @media (max-width: 480px) { .footer-nav [data-href="tiktok"] { order: 1; } .footer-nav [data-href="canal"], .footer-nav [data-href="instagram"] { order: 2; } }
+
+/* iPhone/iPad (js/ios-scroll.js): la bajada ocurre dentro de .web-scroll y la ventana del navegador
+   no se mueve, así Chrome no puede pasar del footer tras escribir la dirección. */
+html[data-ios], html[data-ios] body { height: 100%; min-height: 0; overflow: hidden; }
+html[data-ios] .web-scroll { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: none; }

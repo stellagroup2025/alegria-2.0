@@ -1,5 +1,6 @@
 // Páginas interiores: scroll suave, rótulo que se enciende, revelados al hacer scroll y lo propio
 // de cada página (según <body data-page>). La portada usa main.js.
+import { lenisOpts } from "./ios-scroll.js";
 import "./shell.js";
 import { NOCHES, HOURS, FAQ, DJ_DIAS, wa, pic, SUPABASE } from "./data.js";
 
@@ -11,7 +12,7 @@ const page = document.body.dataset.page;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- Lenis ----------
-const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, ...lenisOpts });
 lenis.on("scroll", ScrollTrigger.update);
 ScrollTrigger.addEventListener("refresh", () => lenis.resize()); // los pines cambian el alto (ver main.js)
 gsap.ticker.add((t) => lenis.raf(t * 1000));

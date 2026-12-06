@@ -1,4 +1,5 @@
 // Partes comunes a todas las páginas: enlaces de contacto, página activa en el menú y menú móvil.
+import { scroller } from "./ios-scroll.js";
 import { WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, TIKTOK } from "./data.js";
 
 const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM, tiktok: TIKTOK };
@@ -30,7 +31,7 @@ if (toggle && menu) {
 // cerca de la pantalla; se observa la sección que los contiene porque el halo apagado no mide nada.
 const halos = document.querySelectorAll(".neon-gradient");
 if (halos.length && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.__halo.classList.toggle("is-idle", !e.isIntersecting)), { rootMargin: "50% 0px" });
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.__halo.classList.toggle("is-idle", !e.isIntersecting)), { root: scroller, rootMargin: "50% 0px" });
   halos.forEach((h) => { const host = h.parentElement; host.__halo = h; h.classList.add("is-idle"); io.observe(host); });
 }
 
@@ -39,6 +40,6 @@ if (halos.length && "IntersectionObserver" in window) {
 // El margen de una pantalla entera deja tiempo para volver a pintarlas antes de que se vean.
 const heavy = document.querySelectorAll(".screen2, .advantages, .about-brand");
 if (heavy.length && "IntersectionObserver" in window) {
-  const io2 = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-far", !e.isIntersecting)), { rootMargin: "100% 0px" });
+  const io2 = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-far", !e.isIntersecting)), { root: scroller, rootMargin: "100% 0px" });
   heavy.forEach((s) => io2.observe(s));
 }

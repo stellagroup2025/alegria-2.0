@@ -1,5 +1,6 @@
 // Alegría 2.0 · coreografía de scroll portada de yaas-energy.com (HomePage.js).
 // Las constantes llevan el mismo valor que en el original; los comentarios citan su nombre.
+import { lenisOpts, scrollTop, toTop } from "./ios-scroll.js";
 import { createGlassScene } from "./glasses.js";
 import { NOCHES, DEFAULT_INDEX, WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, TIKTOK, FAQ, pic } from "./data.js";
 import "./shell.js";
@@ -9,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, window.ScrollToPlugin);
 // Al recargar se empieza arriba: si el navegador restaura la posición mientras cargan fotos y
 // modelos, el refresco de ScrollTrigger mueve la página bajo el usuario.
 ScrollTrigger.clearScrollMemory("manual");
-window.scrollTo(0, 0);
+toTop();
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -34,7 +35,7 @@ $(".detail-cta").target = "_blank";
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 // ---------- Lenis ----------
-const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+const lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, ...lenisOpts });
 lenis.on("scroll", ScrollTrigger.update);
 // Lenis guarda el alto de la página y su ResizeObserver no se entera de los espaciadores que
 // añade ScrollTrigger al fijar secciones: se quedaba con 2742 px de límite y el scroll iba a
@@ -157,7 +158,7 @@ const detailST = ScrollTrigger.create({
 // Entrada: espera a las fuentes y al HDRI (sin él el vidrio no tiene qué reflejar).
 Promise.all([document.fonts.ready, scene.ready]).then(() => {
   pin.classList.add("is-loaded");
-  if (window.scrollY > 4) scene.skipEntrance();
+  if (scrollTop() > 4) scene.skipEntrance();
   else scene.playEntrance();
   setTimeout(() => $(".hero-copy").classList.add("is-visible"), 700);
 });
