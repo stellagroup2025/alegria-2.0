@@ -11,7 +11,10 @@ import json, pathlib, segno
 WEB = pathlib.Path(__file__).resolve().parent.parent / "web"
 QR = WEB / "qr"
 NOMBRE = "Alegría 2.0"
-REVIEW = "https://search.google.com/local/writereview?placeid=ChIJl7Wl5womQg0R2IrWNvPQIvo"
+# Enlace oficial de «Pedir reseñas» de Google (g.page/r/…/review, el que da el Perfil de Empresa).
+# El de writereview?placeid= fallaba a ratos en el móvil durante la inauguración ("error" y al
+# reintentar entraba); este además abre la app de Google Maps si está instalada.
+REVIEW = "https://g.page/r/CdiK1jbz0CL6EAE/review"
 INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
 TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
 TT_USER = "@disco.pub.alegria"
@@ -117,7 +120,7 @@ def via(clave, href, ico, titulo, texto, color, externo=False, first=False):
         </a>
 '''
 
-page("index", f"{NOMBRE} · Bienvenido", f"Entra en la familia {NOMBRE} y déjanos tu reseña.", f'''    <div class="qr-cover is-tall">{COVER}<div class="qr-veil"></div></div>
+page("index", f"{NOMBRE} · Bienvenido", f"Entra en la familia {NOMBRE} y déjanos tu reseña.", f'''    <div class="qr-cover is-glow" aria-hidden="true"></div>
     <main class="qr-main is-lifted">
       <header class="qr-brand">
         <span class="qr-seal">{SEAL}</span>
@@ -125,7 +128,7 @@ page("index", f"{NOMBRE} · Bienvenido", f"Entra en la familia {NOMBRE} y déjan
         <p class="qr-hello">¡Gracias por venir! ¿Qué te apetece hacer?</p>
       </header>
       <nav class="qr-vias" aria-label="Opciones">
-{via("carta", "carta", "carta", "Ver la carta", "Platos, precios y alérgenos, con fotos.", "var(--magenta)", first=True) if QR_CARTA else ""}{(via("sellos", "sellos", "sello", "Tarjeta de sellos", "Un sello en cada visita y, al completarla, invitamos nosotros.", "var(--cyan)", first=not QR_CARTA) + via("canal", CANAL, "whatsapp", "Canal de WhatsApp", "Fiestas, Viejotecas y noches de DJ: te avisamos antes que a nadie.", "var(--magenta)", externo=True) + via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google, nos ayuda muchísimo.", "var(--gold)", externo=True)) if SELLOS else (via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google: nos ayuda muchísimo.", "var(--gold)", externo=True, first=not QR_CARTA) + via("unete", "unete", "whatsapp", "Entra en la familia Alegría", "Fiestas y ofertas antes que nadie, en nuestro canal de WhatsApp.", "var(--magenta)"))}      </nav>
+{via("carta", "carta", "carta", "Ver la carta", "Platos, precios y alérgenos, con fotos.", "var(--magenta)", first=True) if QR_CARTA else ""}{(via("sellos", "sellos", "sello", "Tarjeta de sellos", "Un sello en cada visita y, al completarla, invitamos nosotros.", "var(--cyan)", first=not QR_CARTA) + via("canal", CANAL, "whatsapp", "Canal de WhatsApp", "Fiestas, Viejotecas y noches de DJ: te avisamos antes que a nadie.", "var(--magenta)", externo=True) + via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google, nos ayuda muchísimo.", "var(--gold)", externo=True)) if SELLOS else (via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google: nos ayuda muchísimo.", "var(--gold)", first=not QR_CARTA) + via("unete", "unete", "whatsapp", "Entra en la familia Alegría", "Fiestas y ofertas antes que nadie, en nuestro canal de WhatsApp.", "var(--magenta)"))}      </nav>
       <a class="qr-ig-line" href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">{icon("camara_ig")}<span>¿Foto en el karaoke? Etiquétanos en <b>{IG_USER}</b></span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
     </main>
     <footer class="qr-foot"><a href="https://qronnect.es">Hecho con Qronnect</a></footer>

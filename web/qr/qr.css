@@ -332,3 +332,6 @@
 .qr-ig-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; padding: 10px 14px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); text-decoration: none; text-align: center; }
 .qr-ig-line:hover span { text-decoration: underline; }
 .qr-ig .qr-ig-btn + .qr-ig-btn { margin-top: 10px; }
+/* portada sin foto (la del QR de mesa): con el local lleno los datos móviles van saturados y la foto
+   era lo más pesado de la página; un resplandor de neón en CSS no pesa nada */
+.qr-cover.is-glow { height: 10rem; background: radial-gradient(60% 90% at 30% 0%, rgba(255, 47, 179, 0.55), transparent 70%), radial-gradient(60% 90% at 80% 10%, rgba(123, 44, 255, 0.5), transparent 70%), transparent; }

@@ -35,7 +35,7 @@ INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
 TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
 MAPS = "https://www.google.com/maps?cid=18024198401705806552"  # ficha de Google del local
 PLACE_ID = "ChIJl7Wl5womQg0R2IrWNvPQIvo"
-REVIEW = f"https://search.google.com/local/writereview?placeid={PLACE_ID}"
+REVIEW = "https://g.page/r/CdiK1jbz0CL6EAE/review"  # enlace oficial de «Pedir reseñas»
 LAT, LNG = 40.3951341, -3.6643586
 
 # slug → (nombre en migas de pan, prioridad en el sitemap; None = fuera del sitemap y noindex)
