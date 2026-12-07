@@ -74,6 +74,39 @@ function close() {
 }
 
 fab.addEventListener("click", () => open());
+
+// El botón fijo nunca tapa otro botón o enlace: si hay uno debajo (o pegado), se aparta (se desvanece)
+// hasta que la página sigue y queda libre. Solo cuenta lo que se ve de verdad en esa zona
+// (elementsFromPoint respeta recortes y capas). Las fotos grandes que se pueden pulsar (galería,
+// tarjetas) no cuentan: el botón puede quedar sobre una esquina de foto, como cualquier botón flotante.
+const CLICKABLE = "a, button, input, select, textarea, label, [role='button']";
+function covering() {
+  const f = fab.getBoundingClientRect(), m = 10;
+  for (const c of document.querySelectorAll(CLICKABLE)) {
+    if (fab.contains(c) || box.contains(c) || c.closest(".site-header, .menu-overlay")) continue;
+    const b = c.getBoundingClientRect();
+    if (!b.width || !b.height || (b.width > 300 && b.height > 200)) continue;
+    const x1 = Math.max(f.left - m, b.left), x2 = Math.min(f.right + m, b.right), y1 = Math.max(f.top - m, b.top), y2 = Math.min(f.bottom + m, b.bottom);
+    if (x2 <= x1 || y2 <= y1) continue;
+    const x = (x1 + x2) / 2, y = (y1 + y2) / 2;
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+    if (document.elementsFromPoint(x, y).some((el) => c.contains(el))) return true;
+  }
+  return false;
+}
+// se comprueba al hacer scroll (como mucho cada 80 ms) y durante 1 s después, mientras se asientan
+// las animaciones; y cada 400 ms por los carruseles que se mueven solos
+let busyUntil = 0, last = 0, queued = false;
+const check = (t) => {
+  queued = false;
+  if (t - last >= 80) { last = t; fab.classList.toggle("is-away", !box.classList.contains("is-open") && covering()); }
+  if (t < busyUntil) { queued = true; requestAnimationFrame(check); }
+};
+const later = () => { busyUntil = performance.now() + 1000; if (!queued) { queued = true; requestAnimationFrame(check); } };
+addEventListener("scroll", later, { passive: true, capture: true }); // ventana y contenedor de iPhone
+addEventListener("resize", later);
+setInterval(() => { if (!queued) { queued = true; requestAnimationFrame((t) => { last = 0; check(t); }); } }, 400);
+later();
 box.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
