@@ -5,7 +5,7 @@
 # margen de 2 módulos para que el lector encuentre bien los tres ojos.
 import sys, math, random, pathlib, base64, re, segno
 HERE = pathlib.Path(__file__).resolve().parent
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://www.instagram.com/laalegria_2.0/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://www.instagram.com/disco_alegria2.0/"
 NAME = sys.argv[2] if len(sys.argv) > 2 else "qr-instagram"
 TOP = sys.argv[3] if len(sys.argv) > 3 else "ESCANÉAME · SÍGUENOS"
 BOTTOM = sys.argv[4] if len(sys.argv) > 4 else "@LAALEGRIA_2.0"

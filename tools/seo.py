@@ -31,7 +31,7 @@ CARTA_REAL = False                       # PENDIENTE: carta y precios reales del
 OG_IMAGE = "assets/img/og-alegria.jpg"   # 1200×630
 TODAY = datetime.date.today().isoformat()
 
-INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
+INSTAGRAM = "https://www.instagram.com/disco_alegria2.0/"
 TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
 MAPS = "https://www.google.com/maps?cid=18024198401705806552"  # ficha de Google del local
 PLACE_ID = "ChIJl7Wl5womQg0R2IrWNvPQIvo"
@@ -239,7 +239,7 @@ def llms():
 - Precios: en barra; dependen de lo que tomes
 - Edad mínima: 18 años
 - Reservas: por WhatsApp; para venir no hace falta reservar, para grupos y cumpleaños conviene avisar
-- Instagram: {INSTAGRAM} (@laalegria_2.0), donde anuncian Viejotecas y fiestas especiales
+- Instagram: {INSTAGRAM} (@disco_alegria2.0), donde anuncian Viejotecas y fiestas especiales
 - TikTok: {TIKTOK} (@disco.pub.alegria), vídeos de las noches
 - Google Maps: {MAPS}
 - Dejar una reseña en Google: {REVIEW}

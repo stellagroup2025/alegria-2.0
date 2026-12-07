@@ -49,7 +49,7 @@ export const CANAL_URL = "";
 export const CANAL = CANAL_URL || "https://wa.me/34625924429?text=" + encodeURIComponent("¡Hola Alegría 2.0! Quiero unirme a vuestro canal de WhatsApp para enterarme de las fiestas.");
 export const TEL = "tel:+34625924429";
 export const MAPS = "https://www.google.com/maps/search/?api=1&query=Alegria+2.0+Calle+del+Puerto+de+Pajares+3+Madrid";
-export const INSTAGRAM = "https://www.instagram.com/laalegria_2.0/";
+export const INSTAGRAM = "https://www.instagram.com/disco_alegria2.0/";
 export const TIKTOK = "https://www.tiktok.com/@disco.pub.alegria";
 
 // Horario por día (0 = domingo, como Date#getDay). null = cerrado.
@@ -65,7 +65,7 @@ export const FAQ = [
   ["¿Qué días hay DJ?", DJ_DIAS ? `${DJ_DIAS}. Pide tu tema y te lo pone.` : "Depende de la semana. Lo avisamos en nuestro canal de WhatsApp: únete y te enteras el primero."],
   ["¿Hay edad mínima?", "Sí. Solo mayores de 18 años, sin excepciones."],
   ["¿Dónde estáis?", "En la calle del Puerto de Pajares, 3, en Puente de Vallecas (28053 Madrid)."],
-  ["¿Hacéis eventos especiales?", "Sí: Viejotecas con artistas invitados, Halloween y fiestas temáticas. Las anunciamos antes que en ningún sitio en nuestro canal de WhatsApp, y también en Instagram, @laalegria_2.0."],
+  ["¿Hacéis eventos especiales?", "Sí: Viejotecas con artistas invitados, Halloween y fiestas temáticas. Las anunciamos antes que en ningún sitio en nuestro canal de WhatsApp, y también en Instagram, @disco_alegria2.0."],
 ];
 
 export const wa = (text) => "https://wa.me/34625924429?text=" + encodeURIComponent(text);

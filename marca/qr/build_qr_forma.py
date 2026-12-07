@@ -8,7 +8,7 @@
 import sys, os, math, pathlib, re, segno
 from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://www.instagram.com/laalegria_2.0/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://www.instagram.com/disco_alegria2.0/"
 NAME = sys.argv[2] if len(sys.argv) > 2 else "qr-sello-instagram"
 PINK, CYAN, WHITE, NIGHT = "#ff2fb3", "#19e6ff", "#ffffff", "#0a0610"
 DPINK, DTEAL, PAPER = "#cf0079", "#00788e", "#fff6fb"  # versiones oscuras para los módulos, disco claro

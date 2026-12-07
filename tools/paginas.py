@@ -242,7 +242,7 @@ page("experiencias", "Experiencias · Karaoke, DJ y fiesta latina en Vallecas | 
           <p class="eyebrow" style="--c:var(--gold)">Fechas especiales</p>
           <h2 class="neon-small">Viejotecas, Halloween y fiestas temáticas</h2>
           <p>Artistas invitados, rifas y comida colombiana en las fiestas grandes. Las anunciamos primero en Instagram: síguenos para no perderte ninguna.</p>
-          <a class="btn" data-href="instagram" target="_blank" rel="noopener">@laalegria_2.0 en Instagram <span aria-hidden="true">→</span></a>
+          <a class="btn" data-href="instagram" target="_blank" rel="noopener">@disco_alegria2.0 en Instagram <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -408,7 +408,7 @@ page("contacto", "Contacto · Horario y cómo llegar | Alegría 2.0",
         </div>
         <div class="card card-insta" style="--c:var(--violet)" data-reveal>
           <h2>Instagram y TikTok</h2>
-          <p>Fechas de Viejotecas, fiestas especiales y fotos y vídeos de cada noche en @laalegria_2.0 y @disco.pub.alegria.</p>
+          <p>Fechas de Viejotecas, fiestas especiales y fotos y vídeos de cada noche en @disco_alegria2.0 y @disco.pub.alegria.</p>
           <a class="btn" data-href="instagram" target="_blank" rel="noopener">Seguir en Instagram <span aria-hidden="true">→</span></a>
           <a class="btn" data-href="tiktok" target="_blank" rel="noopener">Seguir en TikTok <span aria-hidden="true">→</span></a>
         </div>

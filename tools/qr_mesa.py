@@ -15,10 +15,10 @@ NOMBRE = "Alegría 2.0"
 # El de writereview?placeid= fallaba a ratos en el móvil durante la inauguración ("error" y al
 # reintentar entraba); este además abre la app de Google Maps si está instalada.
 REVIEW = "https://g.page/r/CdiK1jbz0CL6EAE/review"
-INSTAGRAM = "https://www.instagram.com/laalegria_2.0/"
+INSTAGRAM = "https://www.instagram.com/disco_alegria2.0/"
 TIKTOK = "https://www.tiktok.com/@disco.pub.alegria"
 TT_USER = "@disco.pub.alegria"
-IG_USER = "@laalegria_2.0"
+IG_USER = "@disco_alegria2.0"
 # Programa de sellos de la demo (propuesto, no confirmado con el cliente)
 PROGRAMA = {"nombre": "Tarjeta Alegría", "descripcion": "Un sello por cada visita.", "objetivo": 8,
             "premio": "Un cóctel de la casa", "instrucciones": "Enséñalo en la barra y te ponemos tu cóctel."}
