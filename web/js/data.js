@@ -42,12 +42,12 @@ export const NOCHES = [
 ];
 export const DEFAULT_INDEX = 2;
 
-export const WHATSAPP = "https://wa.me/34625924429?text=" + encodeURIComponent("¡Hola Alegría 2.0! Quería reservar sitio para…");
+export const WHATSAPP = "https://wa.me/34602527694?text=" + encodeURIComponent("¡Hola Alegría 2.0! Quería reservar sitio para…");
 // Canal de WhatsApp del bar (PENDIENTE: pegar aquí el enlace «https://whatsapp.com/channel/…»).
 // Mientras esté vacío, los botones del canal abren un chat con el mensaje «quiero unirme al canal».
 export const CANAL_URL = "";
-export const CANAL = CANAL_URL || "https://wa.me/34625924429?text=" + encodeURIComponent("¡Hola Alegría 2.0! Quiero unirme a vuestro canal de WhatsApp para enterarme de las fiestas.");
-export const TEL = "tel:+34625924429";
+export const CANAL = CANAL_URL || "https://wa.me/34602527694?text=" + encodeURIComponent("¡Hola Alegría 2.0! Quiero unirme a vuestro canal de WhatsApp para enterarme de las fiestas.");
+export const TEL = "tel:+34602527694";
 export const MAPS = "https://www.google.com/maps/search/?api=1&query=Alegria+2.0+Calle+del+Puerto+de+Pajares+3+Madrid";
 export const INSTAGRAM = "https://www.instagram.com/disco_alegria2.0/";
 export const TIKTOK = "https://www.tiktok.com/@disco.pub.alegria";
@@ -59,7 +59,7 @@ export const FAQ = [
   ["¿Ya estáis abiertos?", "¡Sí, hemos vuelto! Abrimos de martes a domingo desde las 20:00. Los lunes descansamos. Para no perderte nada de la vuelta, únete a nuestro canal de WhatsApp."],
   ["¿A qué hora es el karaoke?", `De martes a domingo, ${KARAOKE}. Después sigue la música latina hasta el cierre.`],
   ["¿Qué horario tenéis?", "De martes a domingo desde las 20:00. De martes a jueves cerramos a las 5:00 y de viernes a domingo a las 5:30. Los lunes descansamos."],
-  ["¿Puedo celebrar mi cumpleaños?", "¡Claro! Escríbenos por WhatsApp al 625 92 44 29 con el día y cuántos sois, y os preparamos sitio para el grupo."],
+  ["¿Puedo celebrar mi cumpleaños?", "¡Claro! Escríbenos por WhatsApp al 602 52 76 94 con el día y cuántos sois, y os preparamos sitio para el grupo."],
   ["¿Hay que reservar?", "Para venir no hace falta. Para grupos, cumpleaños o fiestas especiales, mejor avísanos antes y te guardamos sitio."],
   ["¿Qué música ponéis?", "Latina, sobre todo: vallenato, cumbia, música popular y lo que pida la pista. Y karaoke para quien se anime."],
   ["¿Qué días hay DJ?", DJ_DIAS ? `${DJ_DIAS}. Pide tu tema y te lo pone.` : "Depende de la semana. Lo avisamos en nuestro canal de WhatsApp: únete y te enteras el primero."],
@@ -68,7 +68,7 @@ export const FAQ = [
   ["¿Hacéis eventos especiales?", "Sí: Viejotecas con artistas invitados, Halloween y fiestas temáticas. Las anunciamos antes que en ningún sitio en nuestro canal de WhatsApp, y también en Instagram, @disco_alegria2.0."],
 ];
 
-export const wa = (text) => "https://wa.me/34625924429?text=" + encodeURIComponent(text);
+export const wa = (text) => "https://wa.me/34602527694?text=" + encodeURIComponent(text);
 
 // Fotos de escenas y gente: hay versiones de 800 y 1400 px además de la original de 2000
 // (assets/img/*/x-800.jpg, x-1400.jpg). En móvil se ven a 200–400 px; con la original de 2000 la

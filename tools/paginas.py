@@ -70,7 +70,7 @@ FOOTER = f'''  <footer class="site-footer">
       <a class="hero-pill" data-href="tiktok" target="_blank" rel="noopener">TikTok</a>
     </nav>
     <div class="footer-legal">
-      <p>Alegría 2.0 · C. del Puerto de Pajares, 3, Puente de Vallecas, 28053 Madrid · 625 92 44 29</p>
+      <p>Alegría 2.0 · C. del Puerto de Pajares, 3, Puente de Vallecas, 28053 Madrid · 602 52 76 94</p>
       <p>Solo mayores de 18 años. Bebe con responsabilidad.</p>
       <p>© 2026 Alegría 2.0 · <a href="aviso-legal">Aviso legal</a> · <a href="privacidad">Privacidad</a> · <a href="cookies">Cookies</a></p>
       <p class="footer-credit">Diseñado por <span class="credit">Stella Studio</span></p>
@@ -376,10 +376,10 @@ page("celebraciones", "Celebraciones · Cumpleaños y grupos | Alegría 2.0",
 
 # ---------------- CONTACTO ----------------
 page("contacto", "Contacto · Horario y cómo llegar | Alegría 2.0",
-     "Alegría 2.0 está en C. del Puerto de Pajares, 3, Puente de Vallecas (28053 Madrid). Horario, teléfono, WhatsApp 625 92 44 29, mapa y preguntas frecuentes.",
+     "Alegría 2.0 está en C. del Puerto de Pajares, 3, Puente de Vallecas (28053 Madrid). Horario, teléfono, WhatsApp 602 52 76 94, mapa y preguntas frecuentes.",
      hero("C. del Puerto de Pajares, 3 · Vallecas", "Contacto",
           "Estamos en Puente de Vallecas, abiertos de martes a domingo desde las 20:00. Escríbenos, llámanos o ven directamente.",
-          '<a class="btn is-solid" data-href="whatsapp" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a><a class="btn" data-href="tel">Llamar al 625 92 44 29</a>', glass="dj", glow="var(--cyan)") +
+          '<a class="btn is-solid" data-href="whatsapp" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a><a class="btn" data-href="tel">Llamar al 602 52 76 94</a>', glass="dj", glow="var(--cyan)") +
      '''    <section class="block">
       <div class="block-inner contact-grid">
         <div class="card card-map" id="mapa" data-reveal data-map="https://www.google.com/maps?q=Calle+del+Puerto+de+Pajares+3,+28053+Madrid&amp;output=embed">
@@ -397,7 +397,7 @@ page("contacto", "Contacto · Horario y cómo llegar | Alegría 2.0",
         </div>
         <div class="card card-phone" style="--c:var(--magenta)" data-reveal>
           <h2>WhatsApp y teléfono</h2>
-          <p>625 92 44 29. Para reservar, preguntar qué noches hay DJ o cuándo es la próxima Viejoteca, o avisar de que venís en grupo.</p>
+          <p>602 52 76 94. Para reservar, preguntar qué noches hay DJ o cuándo es la próxima Viejoteca, o avisar de que venís en grupo.</p>
           <a class="btn is-solid" data-href="canal" target="_blank" rel="noopener">Únete al canal de WhatsApp <span aria-hidden="true">→</span></a>
           <a class="btn" data-href="whatsapp" target="_blank" rel="noopener">Reservar por WhatsApp</a>
         </div>
@@ -450,7 +450,7 @@ legal("aviso-legal", "Aviso legal", "Aviso legal",
           <li><b>NIF/CIF:</b> {NIF}</li>
           <li><b>Domicilio:</b> {DOMICILIO}</li>
           <li><b>Establecimiento:</b> Alegría 2.0 · C. del Puerto de Pajares, 3, Puente de Vallecas, 28053 Madrid</li>
-          <li><b>Teléfono:</b> 625 92 44 29</li>
+          <li><b>Teléfono:</b> 602 52 76 94</li>
           <li><b>Email:</b> {EMAIL}</li>
           <li><b>Actividad:</b> bar y disco pub con música y karaoke</li>
         </ul>
@@ -490,7 +490,7 @@ legal("privacidad", "Política de privacidad", "Privacidad",
         <ul>
           <li><b>Responsable:</b> {TITULAR} · NIF/CIF {NIF}</li>
           <li><b>Dirección:</b> {DOMICILIO}</li>
-          <li><b>Contacto:</b> {EMAIL} · 625 92 44 29</li>
+          <li><b>Contacto:</b> {EMAIL} · 602 52 76 94</li>
         </ul>
         <h2>2. Qué datos recoge esta web</h2>
         <p>No hay analítica ni publicidad. Solo guardamos datos en dos sitios, y solo si los envías: {CLUB_INTRO.replace(", y solo si lo envías", "").replace(", y solo si te das de alta", "")}, y el formulario de reserva de la página <a href="celebraciones">Celebraciones</a>.</p>
@@ -518,7 +518,7 @@ legal("privacidad", "Política de privacidad", "Privacidad",
           <li><b>Tipografías:</b> se sirven desde esta misma web; tu navegador no se conecta a Google para cargarlas.</li>
         </ul>
         <h2>5. Tus derechos</h2>
-        <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento, pedir su limitación o su portabilidad escribiendo a {EMAIL} o por WhatsApp al 625 92 44 29. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos en <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+        <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento, pedir su limitación o su portabilidad escribiendo a {EMAIL} o por WhatsApp al 602 52 76 94. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos en <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
         <h2>6. Menores</h2>
         <p>Los servicios del local están dirigidos a mayores de 18 años. No tratamos conscientemente datos de menores; el formulario del QR no admite fechas de nacimiento de menores de 16 años.</p>
 ''')

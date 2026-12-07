@@ -29,7 +29,7 @@ SUPABASE = {"url": "https://zbcjhcvjnpigesvfyibe.supabase.co", "key": "sb_publis
 # el canal de WhatsApp sale de web/js/data.js (CANAL_URL; mientras esté vacío, un WhatsApp para pedirlo)
 import re, urllib.parse
 _d = (WEB / "js/data.js").read_text()
-CANAL = re.search(r'export const CANAL_URL = "([^"]*)"', _d)[1] or "https://wa.me/34625924429?text=" + urllib.parse.quote(
+CANAL = re.search(r'export const CANAL_URL = "([^"]*)"', _d)[1] or "https://wa.me/34602527694?text=" + urllib.parse.quote(
     re.search(r'encodeURIComponent\("([^"]*)"\)', _d[_d.index("export const CANAL ="):])[1], safe="")
 QR_CARTA = False  # el local no tiene carta (26-11-2026): la pantalla del QR no la enseña ni la genera
 # SELLOS = True activa la tarjeta de sellos (sellos.html) y la parte de barra de barra.html. Con False
@@ -265,7 +265,7 @@ else: page("sellos", f"Sellos · {NOMBRE}", f"Tarjeta de sellos de {NOMBRE}: un 
           <form class="qr-prefs">
 {checkbox("prefPromos", '<b>Avisos de fiestas y promociones</b>')}{checkbox("prefCumple", '<b>Felicitación de cumpleaños</b>')}            <button class="btn qr-wide-btn" type="submit">Guardar</button>
           </form>
-          <p class="qr-muted qr-small">¿Quieres cambiar tu nombre, teléfono o fecha? Pídelo en la barra o por WhatsApp al 625 92 44 29.</p>
+          <p class="qr-muted qr-small">¿Quieres cambiar tu nombre, teléfono o fecha? Pídelo en la barra o por WhatsApp al 602 52 76 94.</p>
           <button class="qr-danger" type="button" data-baja>Borrar mi tarjeta y mis datos</button>
         </details>
       </div>

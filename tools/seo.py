@@ -92,7 +92,7 @@ BAR = {
     "url": url("/"),
     "image": [url("/" + OG_IMAGE)],
     "logo": url("/assets/icons/icon-512.png"),
-    "telephone": "+34625924429",
+    "telephone": "+34602527694",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "Calle del Puerto de Pajares, 3",
@@ -234,7 +234,7 @@ def llms():
 - Tipo de local: bar de copas y disco pub latino con karaoke
 - Dirección: Calle del Puerto de Pajares, 3, 28053 Madrid (distrito de Puente de Vallecas)
 - Coordenadas: {LAT}, {LNG}
-- Teléfono y WhatsApp: +34 625 92 44 29
+- Teléfono y WhatsApp: +34 602 52 76 94
 - Horario: {days}; lunes cerrado
 - Precios: en barra; dependen de lo que tomes
 - Edad mínima: 18 años
