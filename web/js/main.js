@@ -93,6 +93,7 @@ function applyNoche(i) {
   const n = NOCHES[i];
   scene.setNoche(i);
   pin.style.setProperty("--noche", n.color);
+  pin.dataset.noche = n.id; // el botón «Guárdame sitio» abre la reserva con este plan (reserva.js)
   pin.style.setProperty("--noche-dark", n.dark);
   const name = $(".flavor-name");
   name.textContent = n.title;

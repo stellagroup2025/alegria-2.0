@@ -1,5 +1,6 @@
 // Partes comunes a todas las páginas: enlaces de contacto, página activa en el menú y menú móvil.
 import { scroller } from "./ios-scroll.js";
+import "./reserva.js";
 import { WHATSAPP, CANAL, TEL, MAPS, INSTAGRAM, TIKTOK } from "./data.js";
 
 const LINKS = { whatsapp: WHATSAPP, canal: CANAL, tel: TEL, maps: MAPS, instagram: INSTAGRAM, tiktok: TIKTOK };

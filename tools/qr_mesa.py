@@ -61,6 +61,7 @@ ICON = {
     "salir": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
     "usuarios": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "camara_ig": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+    "telefono": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     "tiktok": '<path d="M15 3c.4 2.6 2 4.1 5 4.4v3.3c-1.8 0-3.5-.6-5-1.6v6.1A5.8 5.8 0 1 1 9.2 9.4v3.4a2.5 2.5 0 1 0 2.5 2.5V3z"/>',
     "descargar": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
 }
@@ -129,7 +130,14 @@ page("index", f"{NOMBRE} · Bienvenido", f"Entra en la familia {NOMBRE} y déjan
       </header>
       <nav class="qr-vias" aria-label="Opciones">
 {via("carta", "carta", "carta", "Ver la carta", "Platos, precios y alérgenos, con fotos.", "var(--magenta)", first=True) if QR_CARTA else ""}{(via("sellos", "sellos", "sello", "Tarjeta de sellos", "Un sello en cada visita y, al completarla, invitamos nosotros.", "var(--cyan)", first=not QR_CARTA) + via("canal", CANAL, "whatsapp", "Canal de WhatsApp", "Fiestas, Viejotecas y noches de DJ: te avisamos antes que a nadie.", "var(--magenta)", externo=True) + via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google, nos ayuda muchísimo.", "var(--gold)", externo=True)) if SELLOS else (via("resena", REVIEW, "estrella", "Déjanos tu reseña", "¿Te ha gustado? Cuéntalo en Google: nos ayuda muchísimo.", "var(--gold)", first=not QR_CARTA) + via("unete", "unete", "whatsapp", "Entra en la familia Alegría", "Fiestas y ofertas antes que nadie, en nuestro canal de WhatsApp.", "var(--magenta)"))}      </nav>
-      <a class="qr-ig-line" href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">{icon("camara_ig")}<span>¿Foto en el karaoke? Etiquétanos en <b>{IG_USER}</b></span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      <div class="qr-redes">
+        <p>¿Foto en el karaoke? Etiquétanos</p>
+        <div class="qr-redes-logos">
+          <a class="qr-red is-ig" href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer"><span class="qr-red-logo">{icon("camara_ig")}</span><span class="qr-red-user">{IG_USER}</span><span class="sr-only"> en Instagram (se abre en una pestaña nueva)</span></a>
+          <a class="qr-red is-tt" href="{TIKTOK}" target="_blank" rel="noopener noreferrer"><span class="qr-red-logo">{icon("tiktok")}</span><span class="qr-red-user">{TT_USER}</span><span class="sr-only"> en TikTok (se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+      <a class="qr-tel" href="tel:+34602527694">{icon("telefono")}<span>Reservas y dudas: <b>602 52 76 94</b></span></a>
     </main>
     <footer class="qr-foot"><a href="https://qronnect.es">Hecho con Qronnect</a></footer>
 ''', "inicio")

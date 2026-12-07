@@ -335,3 +335,21 @@
 /* portada sin foto (la del QR de mesa): con el local lleno los datos móviles van saturados y la foto
    era lo más pesado de la página; un resplandor de neón en CSS no pesa nada */
 .qr-cover.is-glow { height: 10rem; background: radial-gradient(60% 90% at 30% 0%, rgba(255, 47, 179, 0.55), transparent 70%), radial-gradient(60% 90% at 80% 10%, rgba(123, 44, 255, 0.5), transparent 70%), transparent; }
+
+/* Instagram y TikTok en la portada del QR: dos logos que se pueden pulsar */
+.qr-redes { margin: 22px auto 0; text-align: center; }
+.qr-redes p { margin: 0 0 14px; font-size: 13px; color: var(--ink-soft); }
+.qr-redes-logos { display: flex; justify-content: center; gap: 28px; }
+.qr-red { display: grid; justify-items: center; gap: 8px; color: #fff; text-decoration: none; }
+.qr-red-logo { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; transition: transform 0.2s; }
+.qr-red:active .qr-red-logo, .qr-red:hover .qr-red-logo { transform: scale(1.06); }
+.qr-red-logo .ico { width: 28px; height: 28px; }
+.qr-red.is-ig .qr-red-logo { background: linear-gradient(135deg, #ffd23f, #ff2fb3 55%, #7b2cff); box-shadow: 0 0 24px rgba(255, 47, 179, 0.55); }
+.qr-red.is-tt .qr-red-logo { background: #0a0610; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: -3px -2px 0 rgba(25, 230, 255, 0.85), 3px 2px 0 rgba(255, 47, 179, 0.85), 0 0 22px rgba(25, 230, 255, 0.35); }
+.qr-red.is-tt .ico { fill: #fff; stroke: none; }
+.qr-red-user { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.qr-tel { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; max-width: 100%; margin: 26px auto 0; padding: 12px 18px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04); font-size: 13px; line-height: 1.4; color: var(--ink-soft); text-decoration: none; text-align: left; }
+.qr-tel .ico { flex: none; width: 18px; height: 18px; color: var(--cyan); }
+.qr-tel b { white-space: nowrap; color: #fff; }
+.qr-tel:hover, .qr-tel:active { border-color: var(--cyan); }
+@media (max-width: 360px) { .qr-tel { gap: 8px; padding: 11px 14px; font-size: 12px; } .qr-tel .ico { width: 16px; height: 16px; } }
